@@ -1,0 +1,37 @@
+---
+import '@fontsource-variable/roboto-flex';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import {navigation,adminNavigation,getMeta} from '../data/content';
+const {path='',title:getTitle,subtitle:getSubtitle}=Astro.props;
+const meta=getMeta(path);const title=getTitle||meta[0],subtitle=getSubtitle??meta[1];
+const admin=path.startsWith('admin');
+const selected=(url:string)=>url==='/'?path==='':path===url.slice(1)||path.startsWith(url.slice(1)+'/');
+---
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#F8F7FC"/><meta name="description" content={`${title}. Импульс — платформа признания и развития команды.`}/><link rel="icon" type="image/svg+xml" href="/logo.svg"/><title>{title} · Импульс</title></head>
+<body data-page={path} data-admin={admin?'true':'false'}>
+ <a class="skip-link" href="#main">К содержимому</a>
+ <header class="app-header">
+  <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><Icon name="menu"/></button>
+  <a class="brand-link" href="/" aria-label="Импульс — главная"><Logo/></a>
+  <a class="header-link" href="/about">О геймификации</a><a class="header-link" href="/blog">Блог</a>
+  <form class="header-search" action="/store"><Icon name="search"/><input name="q" type="search" aria-label="Поиск награды" placeholder="Найти награду в каталоге"/><button class="sr-only" type="submit">Найти</button></form>
+  <a class="balance-link" href="/profile/history"><span data-balance>2 735,76</span><span>Б</span></a>
+  <a class="icon-button header-cart" href="/cart" aria-label="Корзина"><Icon name="bag"/><span class="count-badge" data-cart-count hidden>0</span></a>
+  <button class="icon-button header-notifications" type="button" data-open-dialog="notifications" aria-label="Уведомления"><Icon name="bell"/></button>
+  <a href="/profile" class="avatar peach header-avatar" aria-label="Мой профиль">АК</a>
+ </header>
+ <div class="app-shell">
+  <aside id="sidebar" class="sidebar" aria-label={admin?'Меню администратора':'Главное меню'}>
+   <nav>{admin?adminNavigation.map(([url,label])=><a class:list={['nav-item',{active:path===url||url==='admin/products'&&path.startsWith('admin/products/')}]} href={`/${url}`} aria-current={path===url?'page':undefined}><Icon name="settings"/><span>{label}</span></a>):navigation.map(([url,label,icon])=><a class:list={['nav-item',{active:selected(url)}]} href={url} aria-current={selected(url)?'page':undefined}><Icon name={icon}/><span>{label}</span></a>)}</nav>
+   {!admin&&<div class="sidebar-note"><h3>Ваш вклад<br/>имеет значение</h3><p>Каждый шаг приближает<br/>к новой награде.</p></div>}
+   <a class="workspace-switch" href={admin?'/':'/admin'}><Icon name={admin?'home':'settings'} size={20}/>{admin?'В личный кабинет':'Администрирование'}</a>
+  </aside>
+  <main id="main" tabindex="-1"><div class="page-heading"><h1>{title}</h1>{subtitle&&<p>{subtitle}</p>}</div><slot/></main>
+ </div>
+ <nav class="bottom-nav" aria-label="Быстрая навигация">{[['/','Главная','home'],['/tasks','Задания','task'],['/store','Магазин','bag'],['/profile','Профиль','users']].map(([url,label,icon])=><a href={url} class:list={{active:selected(url)}} aria-current={selected(url)?'page':undefined}><span><Icon name={icon}/></span>{label}</a>)}</nav>
+ <dialog id="app-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="icon-button dialog-close" aria-label="Закрыть"><Icon name="close"/></button></form><div id="dialog-content"></div></dialog>
+ <div class="toast" role="status" aria-live="polite" aria-atomic="true" id="toast" hidden></div>
+ <script>import '../scripts/app.ts';</script>
+</body></html>

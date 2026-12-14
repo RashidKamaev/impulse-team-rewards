@@ -1,0 +1,36 @@
+{
+  "name": "impulse-astro",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:vercel": "astro check && astro build && node work/build-vercel.mjs",
+    "test:cloud": "node --test tests/cloud.test.mjs",
+    "start": "node --env-file=.env server/index.mjs",
+    "bot:setup": "node --env-file=.env server/setup-bot.mjs",
+    "bot:poll": "node --env-file=.env server/poll-bot.mjs",
+    "bot:webhook": "node --env-file=.env server/setup-bot.mjs --webhook",
+    "test:server": "node --test tests/server.test.mjs",
+    "check": "astro check",
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro check && astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "node --test tests/state.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@fontsource-variable/roboto-flex": "^5.2.8",
+    "astro": "^5.18.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.57.0",
+    "esbuild-wasm": "^0.25.12",
+    "typescript": "^5.9.3"
+  }
+}

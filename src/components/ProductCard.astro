@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+import {productImage} from '../lib/product-images';
+import type {products} from '../data/content';
+interface Props {product:(typeof products)[number]}
+const {product:p}=Astro.props;
+const photo=productImage(p);
+---
+<a class="product-card filter-card" href={`/store/${p.id}`} data-category={p.category} data-price={p.price} data-search={`${p.title} ${p.subtitle}`} data-product-card={p.id}>
+ <div class="product-art"><img class="product-photo" src={photo.src} alt={photo.alt} style={{objectPosition:photo.position}} width="960" height="720" loading="lazy" decoding="async"/></div><h3>{p.title}</h3><small>{p.subtitle}</small><div class="product-price">{p.price.toLocaleString('ru-RU')} бонусов <Icon name="arrow"/></div>
+</a>

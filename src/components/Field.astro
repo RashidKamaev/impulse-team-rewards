@@ -1,0 +1,7 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+type HTMLInputTypeAttribute=HTMLAttributes<'input'>['type'];
+interface Props {label:string;name:string;value?:string|number;placeholder?:string;type?:HTMLInputTypeAttribute;required?:boolean;multiline?:boolean;min?:number;max?:number;hint?:string;autocomplete?:string;}
+const {label,name,value='',placeholder='',type='text',required=false,multiline=false,min,max,hint,autocomplete}=Astro.props;
+---
+<label class="field"><span>{label}{required?' *':''}</span>{multiline?<textarea name={name} placeholder={placeholder} required={required} rows="4">{value}</textarea>:<input name={name} type={type} value={value} placeholder={placeholder} required={required} min={min} max={max} autocomplete={autocomplete}/>} {hint&&<small>{hint}</small>}</label>

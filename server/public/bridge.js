@@ -1,0 +1,6 @@
+const data=document.querySelector('meta[name="impulse-user"]');
+if(data){const user=JSON.parse(data.content);const initials=user.name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase();document.querySelectorAll('.header-avatar').forEach(el=>el.textContent=initials);if(user.role!=='admin')document.querySelectorAll('a[href="/admin"]').forEach(el=>el.remove());
+ document.addEventListener('click',event=>{const button=event.target.closest('[data-open-dialog]');if(button&&['edit-profile','telegram'].includes(button.dataset.openDialog)){event.preventDefault();event.stopImmediatePropagation();location.assign(button.dataset.openDialog==='telegram'?'/account#telegram':'/account');}},true);
+ const sidebar=document.querySelector('.sidebar');if(sidebar){const link=document.createElement('a');link.href='/account';link.className='workspace-switch';link.textContent='Аккаунт и Telegram';sidebar.append(link);}
+ if(document.body.dataset.page==='profile'){const main=document.querySelector('main');const notice=document.createElement('p');notice.className='admin-note';notice.textContent='Аккаунт хранится на сервере. Игровые бонусы и активности пока работают в демонстрационном режиме.';main.append(notice);}
+}

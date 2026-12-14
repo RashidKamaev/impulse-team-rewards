@@ -1,0 +1,10 @@
+---
+import type {tasks} from '../data/content';
+interface Props {task:(typeof tasks)[number]}
+const {task}=Astro.props;
+---
+<article class="card task-card filter-card" data-category={task.category} data-task-card={task.id} data-search={`${task.title} ${task.description}`}>
+ <div class="eyebrow">{task.category} · {task.time}</div><h3>{task.title}</h3><p>{task.description}</p>
+ <div class="row spread"><span class="chip peach">+{task.reward} бонусов</span><span class="task-status" data-task-status={task.id}>{task.type}</span></div>
+ <a class="button" href={`/tasks/${task.id}`}>Открыть задание</a>
+</article>

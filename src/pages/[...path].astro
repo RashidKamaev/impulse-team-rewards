@@ -1,0 +1,8 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import Screen from '../components/Screen.astro';
+import {routes} from '../data/content';
+export function getStaticPaths(){return routes.map(path=>({params:{path},props:{path}}));}
+const {path}=Astro.props;
+---
+<AppLayout path={path}><Screen path={path}/></AppLayout>

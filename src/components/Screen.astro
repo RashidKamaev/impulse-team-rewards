@@ -1,0 +1,5 @@
+---
+import Home from './screens/Home.astro';import Tasks from './screens/Tasks.astro';import Store from './screens/Store.astro';import Community from './screens/Community.astro';import Activities from './screens/Activities.astro';import Admin from './screens/Admin.astro';
+const {path}=Astro.props;
+---
+{path===''?<Home/>:path.startsWith('admin')?<Admin path={path}/>:path.startsWith('tasks')?<Tasks path={path}/>:path.startsWith('store')||path==='cart'||path==='order/success'?<Store path={path}/>:['profile','team','leaderboard','blog','about'].some(x=>path.startsWith(x))?<Community path={path}/>:<Activities path={path}/>}

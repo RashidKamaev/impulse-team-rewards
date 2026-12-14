@@ -1,0 +1,10 @@
+---
+const {label='Вместе',caption='к большему',compact=false}=Astro.props;
+---
+<div class:list={['medallion',{compact}]}>
+  <div class="medallion-art">
+    <img class="medallion-flower" src="/assets/home-rosette.svg" alt="" width="272" height="272"/>
+    <div class="medallion-center">{label}</div>
+  </div>
+  <span class="medallion-caption">{caption}</span>
+</div>
